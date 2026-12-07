@@ -2,10 +2,12 @@ import { useState } from 'react';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import ImagenesScreen from '../pantallas/iamgenes';
+import ProcesarScreen from '../pantallas/procesar';
 import { colores } from '../ui';
 
 const PESTANAS = [
   { id: 'imagenes', titulo: 'Imágenes' },
+  { id: 'procesar', titulo: 'Procesar' },
 ];
 
 export default function Index() {
@@ -17,6 +19,7 @@ export default function Index() {
       <Text style={{ fontSize: 22, fontWeight: '800', padding: 12 }}>Estudio Multimedia</Text>
       <ScrollView key={pestana}>
         {pestana === 'imagenes' && <ImagenesScreen imagen={imagen} onImagen={setImagen} />}
+        {pestana === 'procesar' && <ProcesarScreen imagen={imagen} />}
       </ScrollView>
 
       <View style={{ flexDirection: 'row', borderTopWidth: 1, borderColor: colores.borde, backgroundColor: '#fff' }}>
