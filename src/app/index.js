@@ -1,18 +1,21 @@
 import { useState } from 'react';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import AudioScreen from '../pantallas/audio';
 import ImagenesScreen from '../pantallas/iamgenes';
 import ProcesarScreen from '../pantallas/procesar';
 import { colores } from '../ui';
 
 const PESTANAS = [
-  { id: 'imagenes', titulo: 'Imágenes' },
-  { id: 'procesar', titulo: 'Procesar' },
+  { id:'imagenes', titulo: 'Imágenes'},
+  { id:'procesar', titulo: 'Procesar'},
+  { id:'audio', titulo:'Audio'},
 ];
 
 export default function Index() {
   const [pestana, setPestana] = useState('imagenes');
   const [imagen, setImagen] = useState(null);
+  const [notas, setNotas] = useState([]);
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: colores.fondo }}>
@@ -20,6 +23,7 @@ export default function Index() {
       <ScrollView key={pestana}>
         {pestana === 'imagenes' && <ImagenesScreen imagen={imagen} onImagen={setImagen} />}
         {pestana === 'procesar' && <ProcesarScreen imagen={imagen} />}
+        {pestana === 'audio' && <AudioScreen notas={notas} setNotas={setNotas} />}
       </ScrollView>
 
       <View style={{ flexDirection: 'row', borderTopWidth: 1, borderColor: colores.borde, backgroundColor: '#fff' }}>
