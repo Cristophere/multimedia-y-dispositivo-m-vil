@@ -4,6 +4,7 @@ import {
 } from 'expo-audio';
 import { useEffect, useState } from 'react';
 import { Text, View } from 'react-native';
+import { PuntoLatido } from '../animaciones';
 import { Boton, Mensaje, Tarjeta, estilosComunes } from '../ui';
 
 export default function AudioScreen({ notas, setNotas }) {
@@ -77,9 +78,12 @@ export default function AudioScreen({ notas, setNotas }) {
   return (
     <View style={estilosComunes.pantalla}>
       <Tarjeta titulo="Grabar nota de voz">
-        <Text>
-          Estado: {estadoGrabadora.isRecording ? 'Grabando' : 'Preparado'} · {(estadoGrabadora.durationMillis / 1000).toFixed(0)} s
-        </Text>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+          <PuntoLatido activo={estadoGrabadora.isRecording} />
+          <Text>
+            Estado: {estadoGrabadora.isRecording ? 'Grabando' : 'Preparado'} · {(estadoGrabadora.durationMillis / 1000).toFixed(0)} s
+          </Text>
+        </View>
         <View style={estilosComunes.fila}>
           <Boton titulo="Grabar" onPress={grabar} desactivado={!permiso || estadoGrabadora.isRecording} />
           <Boton titulo="Detener" onPress={detener} desactivado={!estadoGrabadora.isRecording} />

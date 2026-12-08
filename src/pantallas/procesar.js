@@ -1,6 +1,7 @@
 import { ImageManipulator, SaveFormat } from 'expo-image-manipulator';
 import { useState } from 'react';
 import { Image, Text, View } from 'react-native';
+import { AparecerConEscala } from '../animaciones';
 import { tamanoEnKB } from '../archivo';
 import { Boton, Mensaje, Tarjeta, estilosComunes } from '../ui';
 
@@ -56,7 +57,9 @@ export default function ProcesarScreen({ imagen }) {
 
       {resultados.length > 0 && (
         <Tarjeta titulo="Resultados">
-          <Image source={{ uri: resultados[0].uri }} style={{ width: '100%', height: 220 }} resizeMode="contain" />
+          <AparecerConEscala clave={resultados[0].id}>
+            <Image source={{ uri: resultados[0].uri }} style={{ width: '100%', height: 220 }} resizeMode="contain" />
+          </AparecerConEscala>
           {resultados.map((r) => (
             <Text key={r.id}>
               {r.formato.toUpperCase()} · {r.width} × {r.height} px · {r.kb} KB
