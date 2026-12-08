@@ -4,12 +4,14 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import AudioScreen from '../pantallas/audio';
 import ImagenesScreen from '../pantallas/iamgenes';
 import ProcesarScreen from '../pantallas/procesar';
+import VideoScreen from '../pantallas/video';
 import { colores } from '../ui';
 
 const PESTANAS = [
   { id:'imagenes', titulo: 'Imágenes'},
   { id:'procesar', titulo: 'Procesar'},
   { id:'audio', titulo:'Audio'},
+  { id:'video', titulo:'Vídeo'},
 ];
 
 export default function Index() {
@@ -24,6 +26,7 @@ export default function Index() {
         {pestana === 'imagenes' && <ImagenesScreen imagen={imagen} onImagen={setImagen} />}
         {pestana === 'procesar' && <ProcesarScreen imagen={imagen} />}
         {pestana === 'audio' && <AudioScreen notas={notas} setNotas={setNotas} />}
+        {pestana === 'video' && <VideoScreen />}
       </ScrollView>
 
       <View style={{ flexDirection: 'row', borderTopWidth: 1, borderColor: colores.borde, backgroundColor: '#fff' }}>

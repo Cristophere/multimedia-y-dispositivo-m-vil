@@ -1,20 +1,20 @@
 import * as ImagePicker from 'expo-image-picker';
 import { useState } from 'react';
 import { Image, Linking, Text, View } from 'react-native';
-import { Boton, Mensaje, Tarjeta, estilosComunes } from '../ui';
 import { tamanoEnKB } from '../archivo';
+import { Boton, Mensaje, Tarjeta, estilosComunes } from '../ui';
 
 export default function ImagenesScreen({ imagen, onImagen }) {
   const [error, setError] = useState(null);
 
   function permisoDenegado(permiso, recurso, reintentar) {
     if (permiso.canAskAgain) {
-      setError({ texto: `Sin permiso de ${recurso} no se puede continuar.`, accion: reintentar });
+      setError({ texto: `No hay permiso de ${recurso}.`, accion: reintentar });
     } else {
       setError({
         texto: `Has denegado el permiso de ${recurso}. Actívalo en Ajustes.`,
         accion: () => Linking.openSettings(),
-        textoBoton: 'Abrir Ajustes',
+        textoBoton: 'Vete a ajustes',
       });
     }
   }

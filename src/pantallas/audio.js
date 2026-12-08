@@ -1,6 +1,6 @@
 import {
-    RecordingPresets, requestRecordingPermissionsAsync, setAudioModeAsync, useAudioPlayer,
-    useAudioPlayerStatus, useAudioRecorder, useAudioRecorderState
+  RecordingPresets, requestRecordingPermissionsAsync, setAudioModeAsync, useAudioPlayer,
+  useAudioPlayerStatus, useAudioRecorder, useAudioRecorderState
 } from 'expo-audio';
 import { useEffect, useState } from 'react';
 import { Text, View } from 'react-native';
@@ -11,7 +11,6 @@ export default function AudioScreen({ notas, setNotas }) {
   const estadoGrabadora = useAudioRecorderState(grabadora);
   const reproductor = useAudioPlayer(null);
   const estadoReproductor = useAudioPlayerStatus(reproductor);
-
   const [permiso, setPermiso] = useState(false);
   const [notaActual, setNotaActual] = useState(null);
   const [error, setError] = useState(null);
@@ -97,7 +96,7 @@ export default function AudioScreen({ notas, setNotas }) {
         {notas.map((nota, i) => (
           <View key={nota.id} style={estilosComunes.fila}>
             <Text style={{ flex: 1, alignSelf: 'center' }}>
-              Nota {i + 1} · {nota.duracion.toFixed(1)} s
+             Nota {i + 1} · {nota.duracion.toFixed(1)} s
             </Text>
             <Boton
               titulo={notaActual === nota.id && estadoReproductor.playing ? 'Pausa' : 'Reproducir'}
